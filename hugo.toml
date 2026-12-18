@@ -1,0 +1,124 @@
+# ============================================================
+#  Hugo 站点配置（主题：PaperMod）
+#  官方文档：https://gohugo.io/configuration/all/
+#  PaperMod 文档：https://github.com/adityatelange/hugo-PaperMod/wiki
+# ============================================================
+
+# 站点正式地址（当前是占位符）：改成你的正式域名，
+# 也可以双击项目根目录的「设置域名.bat」或运行 scripts/set-domain.ps1 -Domain www.你的域名
+baseURL = 'https://www.example.org/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh'
+title = '我的博客'
+theme = 'PaperMod'
+
+# 中文排版优化：不用在中文之间手动加空格、正确统计字数
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+
+# 文章分页：每页 10 篇
+[pagination]
+  pagerSize = 10
+
+# 分类法（标签、分类）
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+# 首页额外输出 JSON，供主题内置搜索使用
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  section = ['HTML', 'RSS']
+  taxonomy = ['HTML', 'RSS']
+  term = ['HTML', 'RSS']
+
+# Markdown 渲染设置
+[markup]
+  [markup.goldmark.renderer]
+    # 允许在 Markdown 中直接写 HTML（视频嵌入、精美排版会用到）
+    unsafe = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+# ------------------------------------------------------------
+#  主题参数
+# ------------------------------------------------------------
+[params]
+  env = 'production'
+  title = '我的博客'
+  description = '记录学习、技术与生活'
+  keywords = ['博客', 'Hugo', '技术笔记', '随笔']
+  DateFormat = '2006-01-02'
+  defaultTheme = 'auto'          # auto：跟随系统明暗；可选 light / dark
+  disableThemeToggle = false
+
+  # 文章元信息与交互
+  ShowReadingTime = true         # 阅读时长
+  ShowWordCount = true           # 字数统计
+  ShowBreadCrumbs = true         # 面包屑导航
+  ShowCodeCopyButtons = true     # 代码块复制按钮
+  ShowPostNavLinks = true        # 上一篇 / 下一篇
+  ShowRssButtonInSectionTermList = true
+  ShowShareButtons = true        # 分享按钮
+  UseHugoToc = true              # 使用 Hugo 原生目录
+  disableSpecial1stPost = true   # 首页第一篇文章不做特殊放大
+  disableScrollToTop = false     # 显示回到顶部按钮
+  hidemeta = false               # 隐藏文章元信息（日期、标签等）
+  hideSummary = false            # 隐藏文章摘要
+  showtoc = true                 # 文章页显示目录
+  tocopen = true                 # 目录默认展开
+  ShowFullTextinRSS = true
+
+  # 首页个人介绍
+  [params.homeInfoParams]
+    Title = '你好，欢迎来到我的博客 👋'
+    Content = '这里记录我的学习笔记、技术分享与生活随想。'
+
+  # 社交图标（取消注释并填上你的链接即可显示）
+  [[params.socialIcons]]
+    name = 'rss'
+    url = '/index.xml'
+  # [[params.socialIcons]]
+  #   name = 'github'
+  #   url = 'https://github.com/你的用户名'
+  # [[params.socialIcons]]
+  #   name = 'email'
+  #   url = 'mailto:you@example.com'
+
+# ------------------------------------------------------------
+#  顶部导航菜单
+# ------------------------------------------------------------
+[menu]
+  [[menu.main]]
+    identifier = 'home'
+    name = '首页'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    identifier = 'posts'
+    name = '文章'
+    url = '/posts/'
+    weight = 20
+  [[menu.main]]
+    identifier = 'archives'
+    name = '归档'
+    url = '/archives/'
+    weight = 30
+  [[menu.main]]
+    identifier = 'tags'
+    name = '标签'
+    url = '/tags/'
+    weight = 40
+  [[menu.main]]
+    identifier = 'search'
+    name = '搜索'
+    url = '/search/'
+    weight = 50
