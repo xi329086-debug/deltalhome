@@ -5,7 +5,6 @@ draft = false
 featured = true
 summary = '这是我自己建立的小站，使用 Hugo 搭建了一个纯静态站点，它不使用服务器，没有后端，几乎没有维护成本。'
 ShowToc = false
-tags = ['随笔', '建站']
 +++
 
 <div class="essay-lead">

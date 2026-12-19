@@ -21,9 +21,8 @@ enableEmoji = true
 [pagination]
   pagerSize = 10
 
-# 分类法（标签、分类）
+# 分类法（只保留分类；标签功能已移除）
 [taxonomies]
-  tag = 'tags'
   category = 'categories'
 
 # 首页额外输出 JSON，供主题内置搜索使用
@@ -118,16 +117,6 @@ enableEmoji = true
     name = '文章'
     url = '/posts/'
     weight = 20
-  [[menu.main]]
-    identifier = 'archives'
-    name = '归档'
-    url = '/archives/'
-    weight = 30
-  [[menu.main]]
-    identifier = 'tags'
-    name = '标签'
-    url = '/tags/'
-    weight = 40
   [[menu.main]]
     identifier = 'search'
     name = '搜索'
