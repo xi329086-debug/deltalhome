@@ -145,17 +145,6 @@ body {
   color: var(--accent);
 }
 
-/* 站名前的小赤陶圆点 */
-.logo a::before {
-  content: "";
-  flex: none;
-  width: 0.46rem;
-  height: 0.46rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
 .menu a {
   font-size: 15px;
   color: var(--secondary);
@@ -183,16 +172,6 @@ body {
   height: 2px;
   border-radius: 2px;
   background: var(--accent);
-}
-
-.theme-toggle {
-  color: var(--secondary);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-  transform: rotate(-12deg);
 }
 
 /* ---------- 首页个人介绍（暖纸卡片） ---------- */
