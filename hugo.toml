@@ -9,7 +9,7 @@
 baseURL = 'https://deltalhome.com/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh'
-title = 'deltal的窝'
+title = 'deltal的小窝'
 theme = 'PaperMod'
 
 # 中文排版优化：不用在中文之间手动加空格、正确统计字数
@@ -53,7 +53,7 @@ enableEmoji = true
 # ------------------------------------------------------------
 [params]
   env = 'production'
-  title = 'deltal的窝'
+  title = 'deltal的小窝'
   description = '记录学习、技术与生活'
   keywords = ['博客', 'Hugo', '技术笔记', '随笔']
   DateFormat = '2006-01-02'
