@@ -952,6 +952,31 @@ details.toc .inner {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+
+  .header-nav {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    column-gap: 14px;
+    padding: 12px 18px 6px;
+    line-height: 1.35;
+  }
+
+  .logo a {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .menu {
+    flex-basis: 100%;
+    column-gap: 18px;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .menu a {
+    font-size: 14.5px;
+    line-height: 30px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -960,5 +985,288 @@ details.toc .inner {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   首页：横幅图 + 三个分类板块
+   ============================================================ */
+
+.home-hero {
+  position: relative;
+  margin: 4px 0 34px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tertiary);
+  box-shadow: var(--shadow-card);
+}
+
+.home-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 580;
+  object-fit: cover;
+}
+
+.home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 34px 36px 30px;
+  background: linear-gradient(
+    to top,
+    rgba(18, 14, 9, 0.78) 0%,
+    rgba(18, 14, 9, 0.4) 36%,
+    rgba(18, 14, 9, 0.06) 66%,
+    rgba(18, 14, 9, 0) 100%
+  );
+}
+
+.home-hero-text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  color: #fff;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero-sub {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.93);
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* 置顶文章卡片（不归属任何分类的文章） */
+.home-featured {
+  margin: 0 0 36px;
+}
+
+.home-featured-card {
+  display: block;
+  position: relative;
+  padding: 26px 30px 24px;
+  background: linear-gradient(155deg, var(--entry) 62%, var(--accent-soft) 135%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.home-featured-card:hover,
+.home-featured-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-featured-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.home-featured-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.012em;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.home-featured-card:hover .home-featured-title {
+  color: var(--accent);
+}
+
+.home-featured-summary {
+  margin: 0 0 12px;
+  color: var(--content);
+  font-size: 15.5px;
+  line-height: 1.85;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.home-featured-more {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* 分类板块 */
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  margin-bottom: 10px;
+}
+
+.home-section-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.home-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.home-section-meta {
+  flex: none;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+}
+
+.home-post-list .post-entry:last-child {
+  margin-bottom: 0;
+}
+
+.home-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  padding: 26px 24px;
+  text-align: center;
+  background: var(--entry);
+  border: 1px dashed var(--tertiary);
+  border-radius: 14px;
+}
+
+.home-empty p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.home-section-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.home-section-more {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.home-section-more:hover {
+  border-bottom-color: var(--accent-line);
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    border-radius: 14px;
+    margin-bottom: 26px;
+  }
+
+  .home-hero-overlay {
+    padding: 20px 20px 18px;
+    background: linear-gradient(
+      to top,
+      rgba(18, 14, 9, 0.82) 0%,
+      rgba(18, 14, 9, 0.34) 48%,
+      rgba(18, 14, 9, 0) 78%
+    );
+  }
+
+  .home-hero-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .home-hero-title {
+    font-size: 25px;
+    letter-spacing: 0.02em;
+  }
+
+  .home-hero-sub {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    white-space: normal;
+  }
+
+  .home-featured {
+    margin-bottom: 28px;
+  }
+
+  .home-featured-card {
+    padding: 20px 20px 18px;
+  }
+
+  .home-featured-title {
+    font-size: 22px;
+  }
+
+  .home-sections {
+    gap: 28px;
+  }
+
+  .home-section-title {
+    font-size: 22px;
+  }
+
+  .home-empty {
+    min-height: 88px;
+    padding: 22px 18px;
+  }
+
+  .home-empty p {
+    font-size: 14.5px;
   }
 }

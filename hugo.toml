@@ -9,7 +9,7 @@
 baseURL = 'https://deltalhome.com/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh'
-title = 'deltal的小窝'
+title = 'deltal的窝'
 theme = 'PaperMod'
 
 # 中文排版优化：不用在中文之间手动加空格、正确统计字数
@@ -53,7 +53,7 @@ enableEmoji = true
 # ------------------------------------------------------------
 [params]
   env = 'production'
-  title = 'deltal的小窝'
+  title = 'deltal的窝'
   description = '记录学习、技术与生活'
   keywords = ['博客', 'Hugo', '技术笔记', '随笔']
   DateFormat = '2006-01-02'
@@ -77,10 +77,21 @@ enableEmoji = true
   tocopen = true                 # 目录默认展开
   ShowFullTextinRSS = true
 
-  # 首页个人介绍
-  [params.homeInfoParams]
-    Title = '你好，欢迎来到我的博客 👋'
-    Content = '这里记录我的学习笔记、技术分享与生活随想。'
+  # 首页（横幅图 + 文字 + 三个分类板块）
+  [params.home]
+    heroImage = 'images/home-hero.jpg'
+    heroTitle = '欢迎来到deltal的小窝'
+    heroSubtitle = '这里记录我的学习和生活'
+    featuredLabel = '开篇随笔'
+    emptyText = '懒惰的deltal还没有更新内容呢，去别处逛逛吧'
+
+    # 首页三个分类板块（name 要和文章的 categories 完全一致）
+    [[params.home.sections]]
+      name = '学习笔记'
+    [[params.home.sections]]
+      name = '收获'
+    [[params.home.sections]]
+      name = '生活与娱乐'
 
   # 社交图标（取消注释并填上你的链接即可显示）
   [[params.socialIcons]]

@@ -1,0 +1,72 @@
+{{- define "main" }}
+{{- $home := site.Params.home }}
+{{- $allPosts := where site.RegularPages "Section" "posts" }}
+{{- $featured := where $allPosts "Params.featured" true }}
+
+<section class="home-hero">
+  <img class="home-hero-img" src="{{ ($home.heroImage | default "images/home-hero.jpg") | relURL }}" alt="" width="1080" height="580" fetchpriority="high">
+  <div class="home-hero-overlay">
+    <div class="home-hero-text">
+      <h1 class="home-hero-title">{{ $home.heroTitle }}</h1>
+      <p class="home-hero-sub">{{ $home.heroSubtitle }}</p>
+    </div>
+  </div>
+</section>
+
+{{- with $featured }}
+{{- with index . 0 }}
+<section class="home-featured" aria-label="置顶文章">
+  <a class="home-featured-card" href="{{ .RelPermalink }}">
+    <span class="home-featured-tag">{{ $home.featuredLabel | default "精选" }}</span>
+    <h2 class="home-featured-title">{{ .Title }}</h2>
+    <p class="home-featured-summary">{{ .Summary | plainify | htmlUnescape | truncate 110 }}</p>
+    <span class="home-featured-more">阅读全文 →</span>
+  </a>
+</section>
+{{- end }}
+{{- end }}
+
+<div class="home-sections">
+  {{- range $home.sections }}
+  {{- $name := .name }}
+  {{- $pages := where $allPosts "Params.categories" "intersect" (slice $name) }}
+  {{- $pages = sort $pages "Date" "desc" }}
+  <section class="home-section" id="section-{{ $name | urlize }}">
+    <header class="home-section-head">
+      <h2 class="home-section-title">{{ $name }}</h2>
+      <span class="home-section-meta">{{ with $pages }}{{ len . }} 篇{{ else }}暂无更新{{ end }}</span>
+    </header>
+
+    {{- if $pages }}
+    <div class="home-post-list">
+      {{- range first 3 $pages }}
+      <article class="post-entry">
+        <header class="entry-header">
+          <h2 class="entry-hint-parent">{{ .Title }}</h2>
+        </header>
+        <div class="entry-content">
+          <p>{{ .Summary | plainify | htmlUnescape }}</p>
+        </div>
+        <footer class="entry-footer">
+          {{- partial "post_meta.html" . -}}
+        </footer>
+        <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+      </article>
+      {{- end }}
+    </div>
+    {{- if gt (len $pages) 3 }}
+    {{- with site.GetPage (printf "categories/%s" $name) }}
+    <div class="home-section-foot">
+      <a class="home-section-more" href="{{ .RelPermalink }}">查看全部 {{ len $pages }} 篇 →</a>
+    </div>
+    {{- end }}
+    {{- end }}
+    {{- else }}
+    <div class="home-empty">
+      <p>{{ $home.emptyText }}</p>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{- end }}
