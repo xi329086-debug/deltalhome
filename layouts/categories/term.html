@@ -1,0 +1,47 @@
+{{- define "main" }}
+{{- $pages := sort .RegularPages "Date" "desc" }}
+{{- $emptyText := site.Params.home.emptyText | default "懒惰的deltal还没有更新内容呢，去别处逛逛吧" }}
+<div class="hub">
+  <header class="hub-head">
+    <div class="hub-head-main">
+      <span class="hub-eyebrow">板块</span>
+      <h1 class="hub-title">{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="hub-desc">{{ . }}</p>
+      {{- end }}
+    </div>
+    <span class="hub-count">{{ if $pages }}{{ len $pages }} 篇文章{{ else }}暂无更新{{ end }}</span>
+  </header>
+
+  {{- if $pages }}
+  <div class="hub-list">
+    {{- range $pages }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">{{ .Title }}</h2>
+      </header>
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+      </div>
+      <footer class="entry-footer">
+        {{- partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="hub-empty">
+    <p class="hub-empty-text">{{ $emptyText }}</p>
+    <div class="hub-empty-actions">
+      <a class="hub-btn" href="{{ "/" | relURL }}">回到首页</a>
+      <a class="hub-btn hub-btn-ghost" href="{{ "/archives/" | relURL }}">看看归档</a>
+    </div>
+  </div>
+  {{- end }}
+
+  <footer class="hub-foot">
+    <a class="hub-back" href="{{ "/" | relURL }}">← 返回首页</a>
+  </footer>
+</div>
+{{- end }}

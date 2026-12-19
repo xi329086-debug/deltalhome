@@ -29,11 +29,14 @@
 <div class="home-sections">
   {{- range $home.sections }}
   {{- $name := .name }}
+  {{- $hub := site.GetPage (printf "/categories/%s" $name) }}
   {{- $pages := where $allPosts "Params.categories" "intersect" (slice $name) }}
   {{- $pages = sort $pages "Date" "desc" }}
   <section class="home-section" id="section-{{ $name | urlize }}">
     <header class="home-section-head">
-      <h2 class="home-section-title">{{ $name }}</h2>
+      <h2 class="home-section-title">
+        {{- with $hub }}<a class="home-section-title-link" href="{{ .RelPermalink }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end -}}
+      </h2>
       <span class="home-section-meta">{{ with $pages }}{{ len . }} 篇{{ else }}暂无更新{{ end }}</span>
     </header>
 
@@ -55,15 +58,24 @@
       {{- end }}
     </div>
     {{- if gt (len $pages) 3 }}
-    {{- with site.GetPage (printf "categories/%s" $name) }}
+    {{- with $hub }}
     <div class="home-section-foot">
       <a class="home-section-more" href="{{ .RelPermalink }}">查看全部 {{ len $pages }} 篇 →</a>
+    </div>
+    {{- end }}
+    {{- else }}
+    {{- with $hub }}
+    <div class="home-section-foot">
+      <a class="home-section-more" href="{{ .RelPermalink }}">进入「{{ $name }}」板块 →</a>
     </div>
     {{- end }}
     {{- end }}
     {{- else }}
     <div class="home-empty">
       <p>{{ $home.emptyText }}</p>
+      {{- with $hub }}
+      <a class="home-empty-link" href="{{ .RelPermalink }}">进入「{{ $name }}」板块看看 →</a>
+      {{- end }}
     </div>
     {{- end }}
   </section>
