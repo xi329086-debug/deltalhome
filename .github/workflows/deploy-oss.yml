@@ -58,7 +58,8 @@ jobs:
           : "${OSS_ACCESS_KEY_SECRET:?请在仓库 Secrets 中配置 OSS_ACCESS_KEY_SECRET}"
           : "${OSS_BUCKET:?请在仓库 Secrets 中配置 OSS_BUCKET（只填 Bucket 名称）}"
           OSS_ENDPOINT="${OSS_ENDPOINT:-oss-cn-hongkong.aliyuncs.com}"
-          COMMON=(-e "$OSS_ENDPOINT" -i "$OSS_ACCESS_KEY_ID" -k "$OSS_ACCESS_KEY_SECRET" --mode AK)
+          # ossutil v2 默认使用 V4 签名，必须显式指定 region（即使给了 endpoint）
+          COMMON=(-e "$OSS_ENDPOINT" --region "cn-hongkong" -i "$OSS_ACCESS_KEY_ID" -k "$OSS_ACCESS_KEY_SECRET" --mode AK)
 
           # 全量同步（自动删除线上多余旧文件）；HTML 等用 no-cache，改完刷新立即可见
           ossutil sync public/ "oss://${OSS_BUCKET}/" --delete -f \
