@@ -6,7 +6,7 @@
 
 # 站点正式地址（当前是占位符）：改成你的正式域名，
 # 也可以双击项目根目录的「设置域名.bat」或运行 scripts/set-domain.ps1 -Domain www.你的域名
-baseURL = 'https://www.example.org/'
+baseURL = 'https://deltalhome.com/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh'
 title = '我的博客'
