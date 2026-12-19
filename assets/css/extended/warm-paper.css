@@ -1,0 +1,985 @@
+/* ============================================================
+   暖纸阅读主题（PaperMod 深度换肤）
+   文件位置：blog/assets/css/extended/warm-paper.css
+   PaperMod 会自动把 assets/css/extended/ 下的 CSS 拼进站点样式，
+   并排在主题自带样式之后，因此这里只写覆盖与新增，不改主题源码。
+   ------------------------------------------------------------
+   配色：米白纸面 + 墨褐文字 + 赤陶点缀
+   字体：正文系统黑体，标题与站点名用宋体
+   ============================================================ */
+
+:root {
+  /* 字体 */
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Noto Sans SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Hiragino Sans GB', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Source Han Serif CN',
+    'Songti SC', 'STSong', 'SimSun', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas,
+    'Liberation Mono', Menlo, monospace;
+
+  /* 版式尺寸 */
+  --gap: 26px;
+  --content-gap: 22px;
+  --nav-width: 1024px;
+  --main-width: 760px;
+  --radius: 8px;
+
+  /* 亮色 · 暖纸 */
+  --theme: #f7f2e7;            /* 页面底色：米白纸 */
+  --entry: #fffdf7;            /* 卡片纸面：更亮一档 */
+  --primary: #2c241d;          /* 主文字：墨褐 */
+  --secondary: #8a7a68;        /* 次要文字：暖灰 */
+  --tertiary: #e3d7c3;         /* 分割/浅底 */
+  --content: #372e26;          /* 正文 */
+  --code-block-bg: #2a231e;    /* 代码块：深烘咖啡 */
+  --code-bg: #f1e8d7;          /* 行内代码底色 */
+  --border: #e7dcc8;           /* 边框 */
+  --accent: #b4552d;           /* 强调色：赤陶 */
+  --accent-strong: #8f421f;
+  --accent-contrast: #fff8f0;
+  --accent-soft: rgba(180, 85, 45, 0.10);
+  --accent-line: rgba(180, 85, 45, 0.45);
+  --shadow-card: 0 1px 2px rgba(76, 55, 32, 0.04), 0 14px 30px -24px rgba(76, 55, 32, 0.45);
+  --shadow-hover: 0 2px 4px rgba(76, 55, 32, 0.05), 0 18px 36px -22px rgba(120, 70, 35, 0.45);
+  --glow-1: rgba(180, 85, 45, 0.08);
+  --glow-2: rgba(214, 166, 90, 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  /* 暗色 · 夜读灯 */
+  --theme: #191613;
+  --entry: #221e1a;
+  --primary: #f0e7d9;
+  --secondary: #a3957f;
+  --tertiary: #3d332a;
+  --content: #d7cbb8;
+  --code-block-bg: #1d1915;
+  --code-bg: #2b251f;
+  --border: #332b23;
+  --accent: #e08a5c;
+  --accent-strong: #f2a67c;
+  --accent-contrast: #1b1511;
+  --accent-soft: rgba(224, 138, 92, 0.12);
+  --accent-line: rgba(224, 138, 92, 0.5);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 36px -26px rgba(0, 0, 0, 0.8);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 20px 40px -24px rgba(0, 0, 0, 0.85);
+  --glow-1: rgba(224, 138, 92, 0.07);
+  --glow-2: rgba(214, 166, 90, 0.05);
+  color-scheme: dark;
+}
+
+/* ---------- 全局 ---------- */
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--primary);
+  background-color: var(--theme);
+  background-image:
+    radial-gradient(1100px 520px at 10% -8%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, var(--glow-2), transparent 55%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 列表页（文章/归档/标签/搜索等）不再用另一套底色，保持同一张纸 */
+.list {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(180, 85, 45, 0.22);
+  color: inherit;
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(224, 138, 92, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tertiary);
+  border-radius: 999px;
+  border: 2px solid var(--theme);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 页头导航 ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--theme) 84%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo a {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.logo a:hover {
+  color: var(--accent);
+}
+
+/* 站名前的小赤陶圆点 */
+.logo a::before {
+  content: "";
+  flex: none;
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.menu a {
+  font-size: 15px;
+  color: var(--secondary);
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.menu a:hover {
+  color: var(--primary);
+}
+
+.menu .active {
+  position: relative;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu .active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45em;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.theme-toggle {
+  color: var(--secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  transform: rotate(-12deg);
+}
+
+/* ---------- 首页个人介绍（暖纸卡片） ---------- */
+
+.home-info {
+  position: relative;
+  min-height: 0;
+  margin: 10px 0 38px;
+  padding: 40px 42px 34px;
+  background: linear-gradient(155deg, var(--entry) 55%, var(--accent-soft) 130%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  justify-content: flex-start;
+}
+
+/* 左侧赤陶竖线 */
+.home-info::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), transparent 92%);
+}
+
+/* 右上角淡淡的光晕 */
+.home-info::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -100px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--accent-soft), transparent 68%);
+  pointer-events: none;
+}
+
+.home-info .entry-header {
+  overflow: visible;
+  display: block;
+}
+
+.home-info .entry-header::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.home-info .entry-header h1 {
+  font-family: var(--font-serif);
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+  color: var(--primary);
+}
+
+.home-info .entry-content {
+  margin-top: 12px;
+  color: var(--secondary);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.home-info .entry-content p {
+  margin-block: 0.4em;
+}
+
+.home-info .entry-footer {
+  margin-top: 18px;
+}
+
+.home-info .social-icons a {
+  color: var(--secondary);
+  padding: 8px 12px 8px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.home-info .social-icons a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------- 文章卡片 ---------- */
+
+.post-entry {
+  margin-bottom: 18px;
+  padding: 26px 28px 22px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-hover);
+}
+
+.entry-header h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.012em;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.post-entry:hover .entry-header h2,
+.post-entry:focus-within .entry-header h2 {
+  color: var(--accent);
+}
+
+.entry-content {
+  margin: 10px 0 12px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.entry-footer {
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.entry-hint {
+  color: var(--secondary);
+}
+
+/* ---------- 列表页标题（文章 / 归档 / 标签 / 搜索） ---------- */
+
+.page-header {
+  margin-top: 10px;
+}
+
+.page-header h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+}
+
+.page-header h1 a {
+  color: var(--secondary);
+  transition: color 0.2s ease;
+}
+
+.page-header h1 a:hover {
+  color: var(--accent);
+}
+
+.page-header .post-description {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* ---------- 文章页 ---------- */
+
+.post-header {
+  margin: 18px auto 26px;
+}
+
+.post-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.012em;
+  color: var(--primary);
+}
+
+.post-description {
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.post-meta,
+.breadcrumbs {
+  color: var(--secondary);
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+}
+
+.breadcrumbs a {
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.post-meta a {
+  color: var(--secondary);
+  text-decoration-color: var(--tertiary);
+}
+
+.post-meta a:hover {
+  color: var(--accent);
+}
+
+/* 正文排版 */
+.post-content {
+  color: var(--content);
+  font-size: 17.5px;
+  line-height: 1.92;
+  letter-spacing: 0.012em;
+  margin: 22px 0 30px;
+}
+
+.post-content p {
+  margin-bottom: 1.15em;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6,
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--primary);
+}
+
+.post-content h2,
+.md-content h2 {
+  position: relative;
+  margin: 46px auto 20px;
+  padding-bottom: 10px;
+  font-size: 26px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 二级标题下的赤陶短横线 */
+.post-content h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.post-content h3,
+.md-content h3 {
+  margin: 32px 0 12px;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.post-content h4,
+.md-content h4 {
+  margin: 24px 0 10px;
+  font-size: 18px;
+}
+
+.post-content li {
+  margin-top: 0.4rem;
+}
+
+.post-content strong,
+.md-content strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* 链接：赤陶色 + 浅下划线，悬停加深 */
+.post-content a:not(.anchor),
+.md-content a:not(.anchor) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.post-content a:not(.anchor):hover,
+.md-content a:not(.anchor):hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+/* 下划线不要抢眼到标题里（锚点由主题处理） */
+.post-content .anchor {
+  color: var(--secondary);
+}
+
+/* 引用块：左侧赤陶竖线 + 暖色底 */
+.post-content blockquote,
+.md-content blockquote {
+  margin: 1.6rem 0;
+  padding: 0.95rem 1.3rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--accent-soft);
+  color: var(--content);
+}
+
+.post-content blockquote p:last-child,
+.md-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* 行内代码 */
+.post-content code,
+.md-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  color: var(--accent-strong);
+  background: var(--code-bg);
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+/* 代码块 */
+.md-content .highlight:not(table) {
+  margin-bottom: 1.4em;
+  background: var(--code-block-bg) !important;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.md-content pre code {
+  padding: 16px 18px;
+  color: #e9e0d4;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.72;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+}
+
+.copy-code {
+  top: 8px;
+  right: 8px;
+  padding: 2px 9px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.copy-code:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* 表格 */
+.post-content table {
+  width: 100%;
+  font-size: 15.5px;
+  line-height: 1.7;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.post-content table th,
+.post-content table td {
+  padding: 10px 14px;
+  border-color: var(--border);
+}
+
+.post-content table th {
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--accent-soft);
+}
+
+.post-content table tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--entry) 55%, transparent);
+}
+
+/* 分割线 */
+.post-content hr,
+.md-content hr {
+  height: 1px;
+  margin: 40px 0;
+  background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
+}
+
+/* 图片圆角与细边 */
+.post-content img {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ---------- 目录 ---------- */
+
+details.toc,
+[data-theme="dark"] details.toc {
+  margin-bottom: 28px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+details.toc summary {
+  padding: 0.6rem 1.15rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+details.toc summary:hover {
+  color: var(--accent);
+}
+
+details.toc .inner {
+  margin: 0 1.3rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.5rem;
+}
+
+.toc a {
+  color: var(--secondary);
+  text-decoration: none !important;
+  font-size: 14.5px;
+  transition: color 0.2s ease;
+}
+
+.toc a:hover {
+  color: var(--accent);
+  text-decoration: none !important;
+}
+
+/* ---------- 标签 / 分享 / 上一篇下一篇 ---------- */
+
+.post-tags a {
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 32px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.post-tags a:hover {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.share-buttons {
+  padding: 12px;
+  gap: 12px;
+  color: var(--secondary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.share-buttons a {
+  color: var(--secondary);
+  transition: color 0.2s ease;
+}
+
+.share-buttons a:hover {
+  color: var(--accent);
+}
+
+.paginav {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.paginav a {
+  padding: 1rem 1.15rem;
+  border-radius: 0;
+  transition: background 0.2s ease;
+}
+
+.paginav a:hover {
+  background: var(--accent-soft);
+}
+
+.paginav .title {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.paginav a:hover span:not(.title) {
+  color: var(--primary);
+}
+
+/* ---------- 标签云 / 归档 / 分页 ---------- */
+
+.terms-tags {
+  gap: 0.8em;
+}
+
+.terms-tags a {
+  padding: 6px 16px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.terms-tags a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+.archive-year {
+  margin-top: 44px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-year-header {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.archive-header-link {
+  color: inherit;
+}
+
+.archive-header-link:hover {
+  color: var(--accent-strong);
+}
+
+.archive-count {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.archive-month-header {
+  margin: 18px 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+.archive-month:not(:last-of-type) {
+  border-bottom: 1px dashed var(--border);
+}
+
+.archive-entry {
+  padding: 6px 4px;
+}
+
+.archive-entry-title {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+.archive-entry-title a {
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.archive-entry a:hover,
+.archive-entry-title a:hover {
+  color: var(--accent);
+}
+
+.pagination a {
+  padding: 2px 18px;
+  font-size: 13px;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.pagination a:hover {
+  background: var(--accent-strong);
+}
+
+/* ---------- 搜索页 ---------- */
+
+.searchbox input {
+  padding: 14px 18px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchbox input::placeholder {
+  color: var(--secondary);
+}
+
+.searchbox input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.searchResults li {
+  padding: 14px 18px;
+  font-weight: 500;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.searchResults li:hover,
+.searchResults li:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+}
+
+.searchResults li a {
+  color: var(--primary);
+}
+
+.searchResults li:hover a {
+  color: var(--accent);
+}
+
+/* ---------- 页脚 / 回到顶部 ---------- */
+
+.footer {
+  margin-top: 56px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  border-top: 1px solid var(--border);
+}
+
+.footer a {
+  color: var(--secondary);
+  text-decoration-color: var(--tertiary);
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--accent);
+}
+
+.top-link {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 10px 22px -10px rgba(150, 70, 30, 0.65);
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.top-link:hover {
+  color: var(--accent-contrast);
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  font-family: var(--font-serif);
+  color: var(--accent);
+  opacity: 0.92;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 小屏适配 ---------- */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16.5px;
+  }
+
+  .home-info {
+    padding: 28px 24px 24px;
+    margin-bottom: 26px;
+    border-radius: 14px;
+  }
+
+  .home-info .entry-header h1 {
+    font-size: 26px;
+  }
+
+  .home-info .entry-content {
+    font-size: 15.5px;
+  }
+
+  .post-entry {
+    padding: 20px 18px 18px;
+    border-radius: 12px;
+  }
+
+  .entry-header h2 {
+    font-size: 19.5px;
+  }
+
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+  .post-title {
+    font-size: 29px;
+  }
+
+  .post-content {
+    font-size: 16.5px;
+    line-height: 1.88;
+  }
+
+  .post-content h2,
+  .md-content h2 {
+    margin-top: 36px;
+    font-size: 22px;
+  }
+
+  .post-content h3,
+  .md-content h3 {
+    font-size: 19px;
+  }
+
+  .archive-year {
+    font-size: 23px;
+  }
+}
+
+/* 手机上页头会换行，取消吸顶以免占掉太多屏幕 */
+@media (max-width: 640px) {
+  .header {
+    position: static;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
