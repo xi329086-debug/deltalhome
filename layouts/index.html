@@ -3,16 +3,7 @@
 {{- $allPosts := where site.RegularPages "Section" "posts" }}
 {{- $featured := where $allPosts "Params.featured" true }}
 
-<section class="home-hero">
-  <img class="home-hero-img" src="{{ ($home.heroImage | default "images/home-hero.jpg") | relURL }}" alt="" width="1080" height="580" fetchpriority="high">
-  <div class="home-hero-overlay">
-    <div class="home-hero-text">
-      <h1 class="home-hero-title">{{ $home.heroTitle }}</h1>
-      <p class="home-hero-sub">{{ $home.heroSubtitle }}</p>
-    </div>
-  </div>
-</section>
-
+<div class="home-col">
 {{- with $featured }}
 {{- with index . 0 }}
 <section class="home-featured" aria-label="置顶文章">
@@ -80,5 +71,6 @@
     {{- end }}
   </section>
   {{- end }}
+</div>
 </div>
 {{- end }}
