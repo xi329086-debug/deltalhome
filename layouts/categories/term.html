@@ -9,6 +9,27 @@
       {{- with .Description }}
       <p class="hub-desc">{{ . }}</p>
       {{- end }}
+      {{- $self := .Title }}
+      {{- $related := slice }}
+      {{- range $pages }}
+        {{- range .Params.categories }}
+          {{- if ne . $self }}
+            {{- $related = $related | append . }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- $related = $related | uniq }}
+      {{- if $related }}
+      <div class="hub-subcats">
+        <span class="hub-subcats-label">相关分类</span>
+        {{- range $related }}
+        {{- $name := . }}
+        {{- with site.GetPage (printf "/categories/%s" $name) }}
+        <a class="hub-subcat" href="{{ .RelPermalink }}">{{ $name }}<span class="hub-subcat-count">{{ len .RegularPages }} 篇</span></a>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
     </div>
     <span class="hub-count">{{ if $pages }}{{ len $pages }} 篇文章{{ else }}暂无更新{{ end }}</span>
   </header>
