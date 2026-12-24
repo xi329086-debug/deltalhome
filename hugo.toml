@@ -88,7 +88,7 @@ enableEmoji = true
     [[params.home.sections]]
       name = '学习笔记'
     [[params.home.sections]]
-      name = '收获'
+      name = '技术分享'
     [[params.home.sections]]
       name = '生活与娱乐'
 
