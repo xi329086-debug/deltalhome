@@ -2,7 +2,7 @@
 title = '[GXYCTF2019]Ping Ping Ping 命令注入'
 date = 2026-12-24T13:20:00+08:00
 draft = false
-categories = ['学习笔记', 'CTFwriteup']
+categories = ['CTFwriteup']
 summary = 'GXYCTF2019 的一道命令注入题：打开靶场只有一个 /?ip=，在 Burp 里把 ip 参数改成 127.0.0.1 就能 ping 通，用 %3b 拼上 ls 看到 flag.php。空格被过滤就用 $IFS$9 绕过，flag 关键字又被过滤，引号和反斜杠都不行，最后用变量拼接 b=ag;cat$IFS$1fl$b.php 读出 flag。'
 showToc = true
 +++

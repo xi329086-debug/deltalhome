@@ -2,7 +2,7 @@
 title = '[SUCTF 2019]CheckIn 文件上传'
 date = 2026-12-21T20:38:00+08:00
 draft = false
-categories = ['学习笔记', 'CTFwriteup']
+categories = ['CTFwriteup']
 summary = 'SUCTF 2019 的一道文件上传题：一句话木马里的 <? 被过滤，换成 script 标签绕过；补上 GIF89a 文件头又能通过图片检测。黑名单拦住了 .phtml、.php7 等后缀，于是用 .user.ini 的 auto_prepend_file 让 index.php 自动包含图片马，最后用蚁剑连接拿到 flag。'
 showToc = true
 +++

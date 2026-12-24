@@ -2,7 +2,7 @@
 title = '[ACTF2020 新生赛]Exec'
 date = 2026-12-24T11:55:00+08:00
 draft = false
-categories = ['学习笔记', 'CTFwriteup']
+categories = ['CTFwriteup']
 summary = 'ACTF2020 新生赛的一道 OS 命令注入基础题：页面提供了一个 ping 功能，输入 127.0.0.1;ls 就能把 ping 和 ls 拼在一起执行；用分号连接命令依次查看当前目录和根目录，最后 cat /flag 直接回显 flag。'
 showToc = true
 +++

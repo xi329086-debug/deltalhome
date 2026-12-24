@@ -2,7 +2,7 @@
 title = '[ACTF2020 新生赛]Upload'
 date = 2026-12-21T16:10:00+08:00
 draft = false
-categories = ['学习笔记', 'CTFwriteup']
+categories = ['CTFwriteup']
 summary = 'ACTF2020 新生赛的一道基础文件上传题：构造一句话木马，用 Burp Suite 抓包把文件后缀改成 .phtml 绕过前端校验，上传成功后用蚁剑连接拿到 flag。'
 showToc = true
 +++

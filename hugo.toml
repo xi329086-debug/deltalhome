@@ -118,6 +118,11 @@ enableEmoji = true
     url = '/posts/'
     weight = 20
   [[menu.main]]
+    identifier = 'ctf'
+    name = 'CTF'
+    url = '/categories/ctfwriteup/'
+    weight = 30
+  [[menu.main]]
     identifier = 'search'
     name = '搜索'
     url = '/search/'

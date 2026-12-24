@@ -2,7 +2,7 @@
 title = '[MRCTF2020]你传你马呢 文件上传 + .htaccess'
 date = 2026-12-22T17:12:00+08:00
 draft = false
-categories = ['学习笔记', 'CTFwriteup']
+categories = ['CTFwriteup']
 summary = 'MRCTF2020 的一道文件上传题：一句话木马上传后被回显「我扌 your problem?」，改 Content-Type、加 GIF89a、换 phtml 都不行，换成 png 甚至 txt 反而能传上去——后端拉黑的是能被 PHP 解析的后缀。于是上传 .htaccess，用 AddType 把 .png 交给 PHP 解析，再传图片马 shell.png，最后用蚁剑连接拿到 flag。'
 showToc = true
 +++
